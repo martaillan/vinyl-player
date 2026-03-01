@@ -1,0 +1,704 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap');
+
+/* ========================
+   TOKENS
+======================== */
+:root {
+  --bg:          #f0f0f0;
+  --card:        #ffffff;
+  --border:      rgba(0,0,0,0.07);
+  --shadow:      0 2px 16px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+  --text:        #111111;
+  --text-2:      #666666;
+  --text-3:      #aaaaaa;
+  --track-bg:    #e0e0e0;
+}
+
+/* ========================
+   BASE
+======================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  color: var(--text);
+  padding: 48px 24px 64px;
+}
+
+/* ========================
+   HEADER
+======================== */
+.page-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.page-title {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-2);
+  margin-top: 4px;
+}
+
+/* ========================
+   LAYOUT
+======================== */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 16px;
+  width: 100%;
+  max-width: 960px;
+}
+
+.col-left,
+.col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ========================
+   CARD BASE
+======================== */
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* ========================
+   TURNTABLE CARD
+======================== */
+.turntable-card {
+  padding: 20px 20px 14px;
+}
+
+.turntable-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 4px 2px;
+}
+
+.brand-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--text-3);
+}
+
+/* ========================
+   PLATTER AREA
+======================== */
+.platter-area {
+  position: relative;
+  width: 360px;
+  height: 360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.platter-base {
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #e8e8e8 0%, #d8d8d8 40%, #e2e2e2 70%, #d5d5d5 100%);
+  border: 3px solid #d0d0d0;
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.1),
+    inset 0 2px 6px rgba(255,255,255,0.9),
+    inset 0 -2px 6px rgba(0,0,0,0.06),
+    0 0 0 6px #eaeaea,
+    0 0 0 8px #e0e0e0,
+    0 0 0 10px #e8e8e8;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.platter-base::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 55% 18% at 38% 28%, rgba(255,255,255,0.5) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* ========================
+   VINYL RECORD
+======================== */
+.vinyl-record {
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  position: relative;
+  background:
+    radial-gradient(circle at center, transparent 17%, #0f0f0f 17%),
+    repeating-radial-gradient(
+      circle at center,
+      #111 0px,
+      #1c1c1c 1.5px,
+      #111 3px,
+      #181818 4.5px,
+      #0d0d0d 6px
+    );
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25), inset 0 0 20px rgba(0,0,0,0.4);
+  animation: vinyl-spin 1.8s linear infinite;
+  animation-play-state: paused;
+  z-index: 5;
+}
+
+.vinyl-record.playing {
+  animation-play-state: running;
+}
+
+@keyframes vinyl-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.vinyl-grooves {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    transparent 0px,
+    rgba(255,255,255,0.018) 1px,
+    transparent 2px,
+    transparent 5px
+  );
+}
+
+/* ========================
+   VINYL LABEL
+======================== */
+.vinyl-label {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff 0%, #f4f4f4 60%, #eaeaea 100%);
+  box-shadow: inset 0 1px 4px rgba(0,0,0,0.08), 0 1px 6px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.vinyl-label-content {
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: vinyl-spin 1.8s linear infinite reverse;
+  animation-play-state: paused;
+}
+
+.vinyl-record.playing .vinyl-label-content {
+  animation-play-state: running;
+}
+
+.label-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 7px;
+  font-weight: 600;
+  color: #222;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+.label-subtitle {
+  font-size: 5.5px;
+  font-weight: 400;
+  color: #888;
+  letter-spacing: 0.3px;
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.label-center-hole {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #111;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
+  margin-top: 4px;
+}
+
+/* ========================
+   SPINDLE
+======================== */
+.spindle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #f0f0f0, #aaa);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  z-index: 25;
+  pointer-events: none;
+}
+
+/* ========================
+   TONEARM
+======================== */
+.tonearm-assembly {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  transform-origin: 18px 14px;
+  transform: rotate(30deg);
+  z-index: 30;
+  filter: drop-shadow(1px 2px 4px rgba(0,0,0,0.15));
+}
+
+.tonearm-needle {
+  transform-origin: 18px 178px;
+}
+
+.tonearm-assembly.playing .tonearm-needle {
+  animation: needle-wobble 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes needle-wobble {
+  from { transform: rotate(-0.8deg); }
+  to   { transform: rotate(0.8deg); }
+}
+
+/* ========================
+   SONG CARD
+======================== */
+.song-card {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.song-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ccc;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+.song-dot.playing {
+  background: #111;
+}
+
+.song-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.song-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-time-inline {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-sep {
+  color: var(--text-3);
+}
+
+/* ========================
+   CONTROLS CARD
+======================== */
+.controls-card {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Progress */
+.progress-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress-bar-container {
+  height: 3px;
+  background: var(--track-bg);
+  border-radius: 2px;
+  position: relative;
+  cursor: pointer;
+  transition: height 0.15s;
+}
+
+.progress-bar-container:hover {
+  height: 5px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--text);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.progress-thumb {
+  width: 12px;
+  height: 12px;
+  background: var(--text);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%; left: 0%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.progress-bar-container:hover .progress-thumb {
+  opacity: 1;
+}
+
+.progress-time-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.time-display {
+  font-size: 12px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Transport */
+.transport-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  transition: all 0.15s;
+  outline: none;
+}
+
+.ctrl-btn:hover {
+  color: var(--text);
+  background: rgba(0,0,0,0.06);
+}
+
+.ctrl-btn:active {
+  transform: scale(0.92);
+}
+
+.ctrl-btn.active {
+  color: var(--text);
+}
+
+.ctrl-btn--play {
+  width: 52px;
+  height: 52px;
+  background: var(--text);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+.ctrl-btn--play:hover {
+  background: #333;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+}
+
+/* Volume */
+.volume-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vol-icon {
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+.volume-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  height: 2px;
+  background: var(--track-bg);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text);
+  cursor: pointer;
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text);
+  border: none;
+  cursor: pointer;
+}
+
+/* ========================
+   DROPZONE CARD
+======================== */
+.dropzone-card {
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  border: 2px dashed rgba(0,0,0,0.13) !important;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  min-height: 220px;
+  justify-content: center;
+}
+
+.dropzone-card:hover,
+.dropzone-card.dragover {
+  border-color: rgba(0,0,0,0.3) !important;
+  background: rgba(0,0,0,0.02);
+}
+
+.drop-icon {
+  margin-bottom: 8px;
+  opacity: 0.9;
+}
+
+.drop-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.drop-sub {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.drop-formats {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* ========================
+   PLAYLIST CARD
+======================== */
+.playlist-card {
+  overflow: hidden;
+}
+
+.playlist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.playlist-header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.playlist-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.playlist-count {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+.btn-clear {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 8px;
+  transition: all 0.15s;
+}
+
+.btn-clear:hover {
+  color: var(--text);
+  background: rgba(0,0,0,0.06);
+}
+
+.playlist {
+  list-style: none;
+}
+
+.playlist-empty {
+  padding: 28px 20px;
+  color: var(--text-3);
+  font-size: 13px;
+  text-align: center;
+}
+
+.playlist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  transition: background 0.1s;
+}
+
+.playlist-item:last-child {
+  border-bottom: none;
+}
+
+.playlist-item:hover {
+  background: rgba(0,0,0,0.03);
+}
+
+.playlist-item.active {
+  background: var(--text);
+}
+
+.playlist-item.active .track-title {
+  color: #fff;
+  font-weight: 500;
+}
+
+.playlist-item.active .playing-bars {
+  color: #fff;
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-title {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Playing bars */
+.playing-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--text);
+  visibility: hidden;
+}
+
+.playlist-item.active .playing-bars {
+  visibility: visible;
+}
+
+.playing-bars span {
+  width: 3px;
+  background: currentColor;
+  border-radius: 1px;
+  animation: bar-bounce 0.8s ease-in-out infinite;
+}
+
+.playing-bars span:nth-child(2) { animation-delay: 0.2s; }
+.playing-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bar-bounce {
+  0%, 100% { height: 4px; }
+  50%       { height: 14px; }
+}
+
+.paused-state .playing-bars span {
+  animation-play-state: paused;
+}
+
+/* ========================
+   LED INDICATOR
+======================== */
+.power-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #bbb;
+  animation: led-pulse 3s ease-in-out infinite;
+}
+
+@keyframes led-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
